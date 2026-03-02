@@ -1,22 +1,24 @@
-<ul>
-    <li><a href="dashboard.php">Dashboard</a></li>
+<ul style="list-style: none; padding: 0;">
+    <li style="margin-bottom: 15px;"><a href="../index.php" style="color: white; text-decoration: none;">Home</a></li>
+
+    <?php if ($_SESSION['role'] == 'admin'): ?>
+        <li style="margin-bottom: 15px;"><a href="dashboard.php" style="color: white; text-decoration: none;">Dashboard Statistik</a></li>
+        <li style="margin-bottom: 15px;"><a href="unduh_data.php" style="color: white; text-decoration: none;"> Filter & Unduh Data</a></li>
+        <li style="margin-bottom: 15px;"><a href="cetak_laporan.php" style="color: white; text-decoration: none;">Cetak Laporan PDF</a></li>
+
+    <?php elseif ($_SESSION['role'] == 'plkb'): ?>
+        <li style="margin-bottom: 15px;"><a href="dashboard.php" style="color: white; text-decoration: none;">Dashboard Monitoring</a></li>
+        <li style="margin-bottom: 15px;"><a href="verifikasi_semua.php" style="color: white; text-decoration: none;"> Verifikasi Data TPK</a></li>
+
+    <?php elseif ($_SESSION['role'] == 'tpk'): ?>
+        <li style="margin-bottom: 15px;"><a href="dashboard.php" style="color: white; text-decoration: none;">Dashboard Kader</a></li>
+        <li style="margin-bottom: 15px;"><a href="input_catin.php" style="color: white; text-decoration: none;"> Input Catin</a></li>
+        <li style="margin-bottom: 15px;"><a href="input_bumil.php" style="color: white; text-decoration: none;"> Input Bumil</a></li>
+        <li style="margin-bottom: 15px;"><a href="input_balita.php" style="color: white; text-decoration: none;"> Input Balita</a></li>
+        <li style="margin-bottom: 15px;"><a href="input_pasca_salin.php" style="color: white; text-decoration: none;"> Input Pasca Salin</a></li>
+    <?php endif; ?>
+
+    <hr style="border: 0.5px solid #4f5b69; margin: 20px 0;">
     
-    <?php if($_SESSION['role'] == 'tpk'): ?>
-        <li><a href="input_balita.php">Input Data Balita</a></li>
-        <li><a href="input_catin.php">Input Data Catin</a></li>
-        <li><a href="input_bumil.php">Input Data Bumil</a></li>
-        <li><a href="input_pasca_salin.php">Input Data Pasca Salin</a></li>
-    <?php endif; ?>
-
-    <?php if($_SESSION['role'] == 'plkb'): ?>
-        <li><a href="verifikasi.php">Verifikasi Data</a></li>
-    <?php endif; ?>
-
-    <?php if($_SESSION['role'] == 'admin'): ?>
-        <li><a href="unduh_data.php">Unduh Data Catin</a></li>
-        <li><a href="cetak_laporan.php">Cetak Laporan</a></li>
-        <li><a href="export_excel.php">Ekspor Laporan (Excel)</a></li>
-    <?php endif; ?>
-
-    <li><a href="../logout.php">Logout</a></li>
+    <li><a href="../logout.php" onclick="return confirm('Yakin ingin keluar?')" style="color: #e74c3c; text-decoration: none; font-weight: bold;"> Logout</a></li>
 </ul>
