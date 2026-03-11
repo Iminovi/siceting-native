@@ -28,13 +28,14 @@ if (isset($_POST['simpan'])) {
     <meta charset="UTF-8">
     <title>Input Data Catin - SiCeting</title>
     <style>
-        body { font-family: sans-serif; background: #f4f7f6; display: flex; }
-        .sidebar { width: 250px; background: #2c3e50; color: white; min-height: 100vh; padding: 20px; }
-        .main { flex: 1; padding: 40px; }
-        .form-box { background: white; padding: 25px; border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); max-width: 600px; }
-        input, select, textarea { width: 100%; padding: 10px; margin: 10px 0; border: 1px solid #ddd; border-radius: 4px; }
-        button { background: #27ae60; color: white; padding: 10px 20px; border: none; border-radius: 4px; cursor: pointer; }
-        button:hover { background: #219150; }
+        body { font-family: 'Segoe UI', sans-serif; margin: 0; display: flex; background: #f4f7f6; }
+        .sidebar { width: 250px; background: #2c3e50; color: white; min-height: 100vh; padding: 20px; box-sizing: border-box; }
+        .content { flex: 1; padding: 30px; }
+        .form-box { background: white; padding: 30px; border-radius: 10px; box-shadow: 0 4px 8px rgba(0,0,0,0.05); max-width: 600px; }
+        h1 { color: #2c3e50; margin-top: 0; }
+        label { display: block; margin-bottom: 8px; font-weight: bold; }
+        input, select, textarea { width: 100%; padding: 12px; margin-bottom: 20px; border: 1px solid #ddd; border-radius: 5px; box-sizing: border-box; font-family: inherit; }
+        button { background: #27ae60; color: white; padding: 12px; border: none; border-radius: 5px; cursor: pointer; width: 100%; font-weight: bold; }
     </style>
 </head>
 <body>
@@ -45,7 +46,7 @@ if (isset($_POST['simpan'])) {
     <?php include '../includes/sidebar.php'; ?>
 </div>
 
-<div class="main">
+<div class="content">
     <h2>Tambah Data Calon Pengantin (Catin)</h2>
     <p>Gunakan form ini untuk pendaftaran awal pemeriksaan stunting pra-nikah.</p>
 
