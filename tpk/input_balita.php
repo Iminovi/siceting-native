@@ -4,17 +4,25 @@ include '../config/koneksi.php';
 cek_akses('tpk');
 
 if (isset($_POST['simpan'])) {
+    $nik = mysqli_real_escape_string($conn, $_POST['nik']);
     $nama = mysqli_real_escape_string($conn, $_POST['nama']); 
     $tgl  = $_POST['tgl_lahir']; 
     $tinggi = $_POST['tinggi_badan']; 
+    $kunjungan = $_POST['jml_kunjungan'];
     $kec  = $_POST['kecamatan']; 
     $kel  = $_POST['kelurahan']; 
 
-    $sql = "INSERT INTO balita (nama_balita, tgl_lahir, tinggi_badan, kecamatan, kelurahan, status_verifikasi) 
-            VALUES ('$nama', '$tgl', '$tinggi', '$kec', '$kel', 'Pending')"; 
+    // Cek NIK untuk Update atau Insert
+    $cek = mysqli_query($conn, "SELECT * FROM balita WHERE nik='$nik'");
+    if(mysqli_num_rows($cek) > 0) {
+        $sql = "UPDATE balita SET nama_balita='$nama', tgl_lahir='$tgl', tinggi_badan='$tinggi', jml_kunjungan='$kunjungan', kecamatan='$kec', kelurahan='$kel', status_verifikasi='Pending' WHERE nik='$nik'";
+    } else {
+        $sql = "INSERT INTO balita (nik, nama_balita, tgl_lahir, tinggi_badan, jml_kunjungan, kecamatan, kelurahan, status_verifikasi) 
+                VALUES ('$nik', '$nama', '$tgl', '$tinggi', '$kunjungan', '$kec', '$kel', 'Pending')"; 
+    }
 
     if (mysqli_query($conn, $sql)) {
-        echo "<script>alert('Data Berhasil Disimpan!'); window.location='dashboard.php';</script>"; 
+        echo "<script>alert('Data Balita Berhasil Disimpan!'); window.location='dashboard.php';</script>"; 
     }
 }
 ?>
@@ -45,12 +53,22 @@ if (isset($_POST['simpan'])) {
         <h1>Input Data Balita</h1>
         <div class="form-box">
             <form method="POST">
+                <label>NIK (16 Digit)</label>
+                <input type="number" name="nik" placeholder="Masukkan NIK Balita" required maxlength="16">
+
                 <label>Nama Balita</label>
                 <input type="text" name="nama" placeholder="Nama Balita" required> 
+
                 <label>Tanggal Lahir</label>
                 <input type="date" name="tgl_lahir" required> 
+
                 <label>Tinggi Badan (cm)</label>
                 <input type="number" name="tinggi_badan" placeholder="Tinggi (cm)" required> 
+
+                <label>Kunjungan Ke-</label>
+                <select name="jml_kunjungan" required>
+                    <?php for($i=1; $i<=10; $i++) echo "<option value='$i'>Kunjungan ke-$i</option>"; ?>
+                </select>
                 
                 <label>Kecamatan</label>
                 <select name="kecamatan" id="kecamatan" required> 

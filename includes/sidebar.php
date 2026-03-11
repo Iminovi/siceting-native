@@ -1,8 +1,13 @@
 <ul style="list-style: none; padding: 0;">
     <li style="margin-bottom: 15px;"><a href="../index.php" style="color: white; text-decoration: none;">Home</a></li>
-
+<?php if ($_SESSION['role'] == 'admin' || $_SESSION['role'] == 'tpk'): ?>
+    <li style="margin-bottom: 15px;">
+        <a href="search_global.php" style="color: white; text-decoration: none;">🔍 Pencarian Terpadu</a>
+    </li>
+    <!-- Menu Admin Lainnya -->
+<?php endif; ?>
     <?php if ($_SESSION['role'] == 'admin'): ?>
-        <li style="margin-bottom: 15px;"><a href="dashboard.php" style="color: white; text-decoration: none;">Dashboard Statistik</a></li>
+
         <li style="margin-bottom: 15px;"><a href="unduh_data.php" style="color: white; text-decoration: none;"> Filter & Unduh Data</a></li>
         <li style="margin-bottom: 15px;"><a href="cetak_laporan.php" style="color: white; text-decoration: none;">Cetak Laporan PDF</a></li>
         <li style="margin-bottom: 15px;">

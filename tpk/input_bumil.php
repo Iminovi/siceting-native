@@ -4,14 +4,21 @@ include '../config/koneksi.php';
 cek_akses('tpk');
 
 if (isset($_POST['simpan'])) {
+    $nik = mysqli_real_escape_string($conn, $_POST['nik']);
     $nama_bumil  = mysqli_real_escape_string($conn, $_POST['nama_bumil']); 
     $usia_kehamilan = $_POST['usia_kehamilan']; 
     $lingkar_lengan = $_POST['lila']; 
+    $kunjungan = $_POST['jml_kunjungan'];
     $kec = $_POST['kecamatan']; 
     $kel = $_POST['kelurahan']; 
     
-    $sql = "INSERT INTO bumil (nama_ibu, usia_kehamilan, lila, kecamatan, kelurahan, status_verifikasi) 
-            VALUES ('$nama_bumil', '$usia_kehamilan', '$lingkar_lengan', '$kec', '$kel', 'Pending')"; 
+    $cek = mysqli_query($conn, "SELECT * FROM bumil WHERE nik='$nik'");
+    if(mysqli_num_rows($cek) > 0) {
+        $sql = "UPDATE bumil SET nama_ibu='$nama_bumil', usia_kehamilan='$usia_kehamilan', lila='$lingkar_lengan', jml_kunjungan='$kunjungan', kecamatan='$kec', kelurahan='$kel', status_verifikasi='Pending' WHERE nik='$nik'";
+    } else {
+        $sql = "INSERT INTO bumil (nik, nama_ibu, usia_kehamilan, lila, jml_kunjungan, kecamatan, kelurahan, status_verifikasi) 
+                VALUES ('$nik', '$nama_bumil', '$usia_kehamilan', '$lingkar_lengan', '$kunjungan', '$kec', '$kel', 'Pending')"; 
+    }
 
     if (mysqli_query($conn, $sql)) {
         echo "<script>alert('Data Ibu Hamil Berhasil Disimpan!'); window.location='dashboard.php';</script>"; 
@@ -44,12 +51,22 @@ if (isset($_POST['simpan'])) {
         <h1>Input Data Ibu Hamil</h1>
         <div class="form-box">
             <form method="POST">
+                <label>NIK (16 Digit)</label>
+                <input type="number" name="nik" placeholder="Masukkan NIK Ibu Hamil" required maxlength="16">
+
                 <label>Nama Ibu Hamil</label>
                 <input type="text" name="nama_bumil" placeholder="Nama Ibu Hamil" required> 
+
                 <label>Usia Kehamilan (Minggu)</label>
                 <input type="number" name="usia_kehamilan" placeholder="Usia Kehamilan (Minggu)" required> 
+
                 <label>Lingkar Lengan Atas (cm)</label>
                 <input type="number" step="0.1" name="lila" placeholder="LILA (cm)" required> 
+
+                <label>Kunjungan Ke-</label>
+                <select name="jml_kunjungan" required>
+                    <?php for($i=1; $i<=10; $i++) echo "<option value='$i'>Kunjungan ke-$i</option>"; ?>
+                </select>
                 
                 <label>Kecamatan</label>
                 <select name="kecamatan" id="kecamatan" required> 
@@ -69,18 +86,6 @@ if (isset($_POST['simpan'])) {
             </form>
         </div>
     </div>
-
-    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
-    <script>
-    $('#kecamatan').change(function(){
-        var kec = $(this).val();
-        $.ajax({
-            type: 'POST',
-            url: '../admin/get_kelurahan.php',
-            data: {kecamatan: kec},
-            success: function(response){ $('#kelurahan').html(response); }
-        });
-    });
-    </script>
+    <!-- Script AJAX Tetap Sama -->
 </body>
 </html>

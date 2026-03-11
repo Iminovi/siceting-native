@@ -53,6 +53,36 @@ while($row = mysqli_fetch_assoc($data_grafik)) {
 </div>
 
 <div class="content">
+    <!-- Form Pencarian -->
+<div class="white-box">
+    <form method="GET" action="">
+        <input type="text" name="search" placeholder="Cari berdasarkan NIK atau Nama..." 
+               style="width: 70%; padding: 10px; border-radius: 5px; border: 1px solid #ddd;">
+        <button type="submit" style="width: 20%; padding: 10px; background: #3498db; color: white; border: none; border-radius: 5px;">Cari</button>
+    </form>
+</div>
+
+<table>
+    <tr>
+        <th>NIK</th>
+        <th>Nama</th>
+        <th>Kunjungan Ke-</th>
+        <th>Status</th>
+    </tr>
+    <?php
+    $search = isset($_GET['search']) ? $_GET['search'] : '';
+    $query = "SELECT * FROM balita WHERE (nama_balita LIKE '%$search%' OR nik LIKE '%$search%') ORDER BY id_balita DESC";
+    $res = mysqli_query($conn, $query);
+    while($row = mysqli_fetch_assoc($res)):
+    ?>
+    <tr>
+        <td><?= $row['nik']; ?></td>
+        <td><?= $row['nama_balita']; ?></td>
+        <td><span class="badge"><?= $row['jml_kunjungan']; ?>x Kunjungan</span></td>
+        <td><b><?= $row['status_verifikasi']; ?></b></td>
+    </tr>
+    <?php endwhile; ?>
+</table>
     <h1>Dashboard Utama Admin</h1>
     
     <div class="card-container">
